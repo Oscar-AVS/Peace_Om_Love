@@ -1,0 +1,28 @@
+{
+  "name": "peace_om_love",
+  "version": "1.0.0",
+  "description": "Repositorio para trabajo en conjunto con POLs",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oscar-AVS/Peace_Om_Love.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Oscar-AVS/Peace_Om_Love/issues"
+  },
+  "homepage": "https://github.com/Oscar-AVS/Peace_Om_Love#readme",
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
