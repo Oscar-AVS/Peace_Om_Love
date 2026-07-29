@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title><%= pageTitle %></title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet"
+  >
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#7d562d',
+            'primary-container': '#d4a373',
+            'on-primary': '#ffffff',
+            background: '#fbf9f5',
+            surface: '#fbf9f5',
+            'surface-container-low': '#f5f3ef',
+            'surface-container': '#efeeea',
+            'surface-container-high': '#eae8e4',
+            'on-surface': '#1b1c1a',
+            'on-surface-variant': '#50453b',
+            outline: '#82756a',
+            'outline-variant': '#d4c4b7',
+            secondary: '#5d6143',
+            error: '#ba1a1a',
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body class="bg-background font-body text-on-surface">

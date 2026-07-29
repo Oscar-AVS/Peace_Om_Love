@@ -1,423 +1,207 @@
-<!DOCTYPE html>
+<%- include('../../partials/owner/owner-head') %>
 
-<html class="light" lang="es"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Peace Om Love | Bienestar y Calma Artesanal</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "primary": "#7d562d",
-                        "on-primary-container": "#5b3912",
-                        "outline-variant": "#d4c4b7",
-                        "outline": "#82756a",
-                        "tertiary-fixed-dim": "#c8c6c6",
-                        "surface-container-low": "#f5f3ef",
-                        "secondary-fixed-dim": "#c5caa4",
-                        "surface-tint": "#7d562d",
-                        "on-secondary-fixed-variant": "#45492d",
-                        "primary-container": "#d4a373",
-                        "on-tertiary": "#ffffff",
-                        "surface": "#fbf9f5",
-                        "surface-container": "#efeeea",
-                        "on-tertiary-container": "#414040",
-                        "tertiary-fixed": "#e4e2e1",
-                        "on-error-container": "#93000a",
-                        "surface-dim": "#dbdad6",
-                        "surface-container-high": "#eae8e4",
-                        "inverse-on-surface": "#f2f0ed",
-                        "on-secondary-fixed": "#1a1d06",
-                        "on-error": "#ffffff",
-                        "secondary": "#5d6143",
-                        "surface-bright": "#fbf9f5",
-                        "tertiary": "#5f5e5e",
-                        "surface-variant": "#e4e2de",
-                        "tertiary-container": "#aeacac",
-                        "background": "#fbf9f5",
-                        "on-primary-fixed": "#2c1600",
-                        "inverse-primary": "#f0bd8b",
-                        "primary-fixed-dim": "#f0bd8b",
-                        "on-primary": "#ffffff",
-                        "error": "#ba1a1a",
-                        "on-surface": "#1b1c1a",
-                        "error-container": "#ffdad6",
-                        "on-surface-variant": "#50453b",
-                        "on-background": "#1b1c1a",
-                        "secondary-container": "#e2e6bf",
-                        "on-tertiary-fixed-variant": "#474747",
-                        "on-secondary": "#ffffff",
-                        "surface-container-lowest": "#ffffff",
-                        "on-secondary-container": "#636748",
-                        "secondary-fixed": "#e2e6bf",
-                        "primary-fixed": "#ffdcbd",
-                        "surface-container-highest": "#e4e2de",
-                        "on-primary-fixed-variant": "#623f18",
-                        "on-tertiary-fixed": "#1b1c1c",
-                        "inverse-surface": "#30312e"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "unit": "8px",
-                        "container-max": "1280px",
-                        "gutter": "24px",
-                        "margin-mobile": "16px",
-                        "margin-desktop": "64px",
-                        "section-gap": "120px"
-                    },
-                    "fontFamily": {
-                        "headline-sm": ["Playfair Display"],
-                        "body-lg": ["DM Sans"],
-                        "label-caps": ["DM Sans"],
-                        "headline-md": ["Playfair Display"],
-                        "body-md": ["DM Sans"],
-                        "display-lg-mobile": ["Playfair Display"],
-                        "display-lg": ["Playfair Display"]
-                    },
-                    "fontSize": {
-                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
-                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
-                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
-                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
-                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}]
-                    }
-                },
-            },
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-        .hero-slide {
-            transition: opacity 1s ease-in-out;
-            opacity: 0;
-        }
-        .hero-slide.active {
-            opacity: 1;
-        }
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease-out;
-        }
-        .scroll-reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-</head>
-<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
-<!-- TopAppBar Shell Component -->
-<header class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 w-full fixed z-50 bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out">
-<div class="flex items-center gap-4">
-<button class="md:hidden text-primary hover:opacity-70 transition-opacity">
-<span class="material-symbols-outlined" data-icon="menu">menu</span>
-</button>
-<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">Peace Om Love</h1>
-</div>
-<nav class="hidden md:flex items-center gap-12">
-<a class="font-label-caps text-primary transition-opacity hover:opacity-70" href="#">Velas Artesanales</a>
-<a class="font-label-caps text-on-surface-variant transition-opacity hover:opacity-70" href="#">Inciensos</a>
-<a class="font-label-caps text-on-surface-variant transition-opacity hover:opacity-70" href="#">Cuidado Personal</a>
-<a class="font-label-caps text-on-surface-variant transition-opacity hover:opacity-70" href="#">Nuestra Historia</a>
-</nav>
-<div class="flex items-center gap-6">
-<button class="text-primary hover:opacity-70 transition-opacity">
-<span class="material-symbols-outlined" data-icon="search">search</span>
-</button>
-<button class="text-primary hover:opacity-70 transition-opacity relative">
-<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
-<span class="absolute -top-1 -right-1 bg-primary-container text-on-primary-container text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
-</button>
-</div>
-</header>
-<main>
-<!-- Fullscreen Hero Carousel -->
-<section class="relative h-screen w-full overflow-hidden">
-<div class="h-full w-full" id="hero-carousel">
-<!-- Slide 1 -->
-<div class="hero-slide active absolute inset-0">
-<div class="absolute inset-0 bg-black/20 z-10"></div>
-<img alt="Artesanía Consciente" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uh5sXtfy_9EWwUoN-IZp18RPifeYalv1NozhyVHBAq4Tt5Lps8pqJsueXo5Z20FUMhZqEhxnOtHNar0dRyIdqHVwoLTD24qBv0I0wFubXR90ctZqoQfq4ryq05sz-JD9-3WH-bcjPQ0R9l0SknHEjvuWU25AZbrrtjZs21AKaY-5JMs9puYIyaYlCOTAL3_tGnlwH-XVcMy6qmLbu14Eouf8Az1AQfT_epaQxyC4JnuJ8tqRh3nEKRkWg"/>
-<div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-margin-desktop">
-<span class="font-label-caps text-white mb-6 tracking-[0.3em]">EQUILIBRIO Y PAZ</span>
-<h2 class="font-display-lg text-display-lg text-white mb-8 max-w-4xl">La luz que transforma tu espacio</h2>
-<button class="px-10 py-4 bg-primary text-white font-label-caps hover:bg-primary/90 transition-all transform hover:scale-105">EXPLORAR COLECCIÓN</button>
-</div>
-</div>
-<!-- Slide 2 -->
-<div class="hero-slide absolute inset-0">
-<div class="absolute inset-0 bg-black/20 z-10"></div>
-<img alt="Fragancias del Alma" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ugdsWu4sf1_QOYt-RHi4kvtcQQXEAYbNDb_cV0JSf3gCeGsGQgvtNHoPI0cEFa7_Uqp3SGaYwkpJuLJ4lTf8DZ6ZzGdNKwYcVQ1YeglBH5l7uCT2ktg-WYuzednIH9xXgeLjKcaNLbO10aOLlDRB5binO3Z3xRRy_ro8msoalmFy93Ewzy2fq9p7sv6H6WXBkti9MTVfhBz7rxJVmX0ZPIfa37SlpaAZg9_80mx2YMaP1fj5ZLxH-WgzBg"/>
-<div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-margin-desktop">
-<span class="font-label-caps text-white mb-6 tracking-[0.3em]">RITUALES DIARIOS</span>
-<h2 class="font-display-lg text-display-lg text-white mb-8 max-w-4xl">Fragancias que despiertan el alma</h2>
-<button class="px-10 py-4 bg-primary text-white font-label-caps hover:bg-primary/90 transition-all transform hover:scale-105">EXPLORAR COLECCIÓN</button>
-</div>
-</div>
-<!-- Slide 3 -->
-<div class="hero-slide absolute inset-0">
-<div class="absolute inset-0 bg-black/20 z-10"></div>
-<img alt="Cuidado Natural" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0ug2M2sWQm_yfJQxtxrX9Jqiz3INaoLeJPLmqRWVsfbyuUApxEt6jeUNSNFLnWEh6JdpxDy8g2kIghd16Y2H5_ycJwU8HcJjbne7JyAeBfVF-WBKx1wMu-KtRxI54lwzB9q9VjR-mgkJIR_wWCX27Ev1_gSyDKSQKLIYsyXOH2B0ChHMBC-JhugVC3qDItDky09CXOFi1zjEQxH1wUpe2bF1makPqFq_fRpFhwGZq7ir6Xgqt5G1HXYhmLk"/>
-<div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-margin-desktop">
-<span class="font-label-caps text-white mb-6 tracking-[0.3em]">PUREZA NATURAL</span>
-<h2 class="font-display-lg text-display-lg text-white mb-8 max-w-4xl">Cuidado consciente para tu piel</h2>
-<button class="px-10 py-4 bg-primary text-white font-label-caps hover:bg-primary/90 transition-all transform hover:scale-105">EXPLORAR COLECCIÓN</button>
-</div>
-</div>
-</div>
-<!-- Hero Navigation -->
-<div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-30 flex gap-4">
-<button class="w-2 h-2 rounded-full bg-white opacity-50 hover:opacity-100 transition-opacity slide-indicator active" id="ind-0" onclick="setSlide(0)"></button>
-<button class="w-2 h-2 rounded-full bg-white opacity-50 hover:opacity-100 transition-opacity slide-indicator" id="ind-1" onclick="setSlide(1)"></button>
-<button class="w-2 h-2 rounded-full bg-white opacity-50 hover:opacity-100 transition-opacity slide-indicator" id="ind-2" onclick="setSlide(2)"></button>
-</div>
-</section>
-<!-- Categories Section -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto scroll-reveal">
-<div class="text-center mb-16">
-<span class="font-label-caps text-primary tracking-[0.2em] block mb-4">DESCUBRE</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Nuestras Categorías</h2>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
-<!-- Velas -->
-<a class="group relative aspect-[3/4] overflow-hidden bg-surface-container-high" href="#">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A serene, high-end close-up of a handmade ceramic candle on a rustic wooden table. Warm afternoon sunlight filters through a window, casting soft shadows. The overall aesthetic is minimalist and luxurious, with a palette of cream, beige, and warm terracotta tones. The mood is tranquil and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpYcCYXxn-XgP4LPSRIe0Yrng-14zbPLVy5oWAmlSig7sXhOteSLQg5hTcet-RhRaLOBUOhd5dRdex_GEbCOViyoVSsoY2fRcyE9LIIFQ5AFh6Is1ohaYi2V-MtSLZ7_UdoDZfcEs_m6gP8SU6cX5VEz2Iuyofhs1XPzoF9_nSjrjt6gWijZz65WAkwJiKKE2U4OOifk6qGAq-DELf3Uw31Iwo3lZcqpRkNpSidYnajnvp_rLX0XuEYC_mdLQvdTz5MnrozD6LS8w"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
-<h3 class="font-headline-sm text-headline-sm text-white">Velas Artesanales</h3>
-<p class="font-body-md text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Cera de soja natural</p>
-</div>
-</a>
-<!-- Inciensos -->
-<a class="group relative aspect-[3/4] overflow-hidden bg-surface-container-high" href="#">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="An editorial style photography of burning incense sticks in a minimal ceramic holder. Wisps of smoke curl elegantly against a soft, out-of-focus background of wooden bowls and warm candlelight. The color scheme is earthy and calming, featuring rich browns and soft beiges. The atmosphere is meditative and peaceful." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALXo98J9jZkp0mAybGrCYsgRkmyu8JRxywahMP9DGpSgeUCIoBrJLOP75tYNu4nbBKAK4SbgZa8xu9w9P4YETqTRcJwAwPwpkzpq9s1klCFev73v_e6cDjjgUeQBNvL2hkEAl9IWRlnpWTE5WU9gfoaJVgkCxMPfkNlzjrxIndVvY0ZotAdHV5PrpR_yGP0U-zHw0j78_qONtBfl0WuPtLkqdAcCMuafJY72drP6c5JZBj9APHb4xKiwMIYXAznClfflbkCaJR9kk"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
-<h3 class="font-headline-sm text-headline-sm text-white">Inciensos</h3>
-<p class="font-body-md text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Aromas de la tierra</p>
-</div>
-</a>
-<!-- Cuidado Personal -->
-<a class="group relative aspect-[3/4] overflow-hidden bg-surface-container-high" href="#">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist flat lay of artisanal skincare products on a textured linen cloth. Small amber glass bottles, dried lavender, and terracotta bowls of sea salt are arranged with deliberate negative space. The lighting is bright and airy, emphasizing a clean and natural aesthetic. Dominant colors are cream, terracotta, and soft green." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAizNb32hbmx6bwGQ5fkOW4ZVM6pf83CIaKX8smZ2u6EiNSjuCoOTuhVkZvMKgl8ca6GInK4YBSdAYIJIZCt-XkcmB8GS2krCFCJ4OiDbPdPfQoS5TNm_WSTTSl9xGW7vu0KDHteuMorBYepG3jrogsJx9MYZEO4nPI_DTRm0rcYvyItGGPbIZdXDuayn39xRFtwzL4M2yzR-DY1XdfiApNrNGL-yJXgCWSuh1kfZvP5WdGrAR3EXRuM0UOC-ewdOkq8bYueRddePA"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
-<h3 class="font-headline-sm text-headline-sm text-white">Cuidado Personal</h3>
-<p class="font-body-md text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Botánica consciente</p>
-</div>
-</a>
-<!-- Accesorios -->
-<a class="group relative aspect-[3/4] overflow-hidden bg-surface-container-high" href="#">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="High-end studio product shot of ceramic accessories for home wellness. A beautifully textured clay bowl and a minimalist matches holder are placed on a beige stone surface. The lighting is soft and diffuse, highlighting the tactile quality of the materials. The mood is one of understated luxury and quiet beauty." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzrrrrcAAVEsUIS4reF7z9F2kZAntbCxse1jEkKCr5XzsWCCj4NgbIMruYMrnHx00yss4yGTF0ZVuqx20sX8N_bJ6FNCagg0kJHiUn05qyTHu7UWogDYsy4cZOtiepF19FBAY_N094ZtD_lr1S7tzrNve_6ZlcjqWcqv4X8Z5fwLQ3oPgTViQVFzwh33-4ZsL9QwNg6nY9a97kWI6XpJ0f_Wu8XxR1eyyIbH21n_T2zHaPaWmmCeFM-zXrF7z87DvrBlk2AteD90w"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-8">
-<h3 class="font-headline-sm text-headline-sm text-white">Accesorios</h3>
-<p class="font-body-md text-white/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Detalles con alma</p>
-</div>
-</a>
-</div>
-</section>
-<!-- Featured Products -->
-<section class="py-section-gap bg-surface-container-low scroll-reveal">
-<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-<div class="max-w-xl">
-<span class="font-label-caps text-primary tracking-[0.2em] block mb-4">SELECCIÓN CURADA</span>
-<h2 class="font-headline-md text-headline-md text-on-surface">Piezas Destacadas</h2>
-<p class="font-body-md text-on-surface-variant mt-4">Cada pieza es creada individualmente por artesanos, asegurando que cada aroma y textura sea único.</p>
-</div>
-<a class="font-label-caps text-primary border-b border-primary pb-1 hover:opacity-70 transition-opacity" href="#">VER TODO EL CATÁLOGO</a>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-<!-- Product 1 -->
-<div class="group flex flex-col">
-<div class="relative aspect-square overflow-hidden mb-6 bg-white">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Close-up of a premium scented candle in a textured terracotta pot. The candle wax is smooth and creamy white with a single cotton wick. It is positioned against a soft-focus background of dried chamomile flowers on a linen surface. The image evokes a sense of artisanal quality and natural luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA6ynB6KYyS1qV31tqbYK_NIxSdJNsn41FN5N5Hc6_hpYiK54YixZcHYba86qWV4Yi8jhpekVXIthRb8lGDQK9HjM03HN6jQwrM63cPTgqgyFAzO4tt0EA4dNTAM-grPmIa7u2RhTK3G4eJhtgABHAyWP2mV8pNVrOnSlYIz2RhLpATHw_QQ70vzW4cbgzeftjGdBf1VZ-r6WvgD0aNQGY7uhArHqyqxZNOWLqgwKrLZUPoGdehtG0FGizZ1hVdMimyXh4PAFXVCQ"/>
-<button class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[80%] bg-white/90 backdrop-blur-sm py-3 font-label-caps text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">AÑADIR AL CARRITO</button>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Vela 'Atardecer en el Valle'</h3>
-<p class="font-body-md text-on-surface-variant mb-4 line-clamp-2">Notas de sándalo, ámbar y un toque de vainilla silvestre. Cera de soja 100% natural.</p>
-<span class="font-body-lg text-primary font-medium">$32.00</span>
-</div>
-<!-- Product 2 -->
-<div class="group flex flex-col">
-<div class="relative aspect-square overflow-hidden mb-6 bg-white">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Set of handmade incense sticks in an elegant, minimalist kraft paper packaging. The sticks are laid out next to a small, dark ceramic incense holder. The scene is shot with high-key lighting, creating a bright and clean editorial feel. The dominant colors are sand, charcoal, and warm paper tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvNhH4Xjrz5_x5DGIaZ6OnTmeekLJUzaiKO2yoVOdGTc1PnddZ5EMvSNpNlTjLkMolHixR04ViX014oLrmOLI_mgvj7XiM-lEdqxz3qw-SwL80gOGDbs4f8YdiLNLIeE8Pk7vqSRSY4A25IYZ8w_Z1y5tqF7wPuNjHFjlwk8S_gPJLaeEJj-6jblesuC7NNEFx-xY_-j0FzJWRa3ctKhI9p7lOyNrlLigf63l2MFOcIYvYqy03AAcEfINCEGJU0JClFceOIAVlMi8"/>
-<button class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[80%] bg-white/90 backdrop-blur-sm py-3 font-label-caps text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">AÑADIR AL CARRITO</button>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Kit de Inciensos 'Meditación'</h3>
-<p class="font-body-md text-on-surface-variant mb-4 line-clamp-2">Mezcla artesanal de resinas naturales y maderas sagradas. Incluye soporte de cerámica.</p>
-<span class="font-body-lg text-primary font-medium">$24.00</span>
-</div>
-<!-- Product 3 -->
-<div class="group flex flex-col">
-<div class="relative aspect-square overflow-hidden mb-6 bg-white">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Luxury facial oil in a frosted glass dropper bottle. The golden oil is illuminated by a soft side light, catching the clarity of the liquid. The bottle sits on a piece of smooth, light-colored travertine stone. The overall look is clean, medical-grade yet deeply organic and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIJrPz1KYwM0jGXtJ80Y4Baxhh2ARCAFtP4hjDFp1CxWh78ea2yxfqAxgQryFRzcVYQVgndtx7T55b8rQUyjHiz7gbKXiYVhz1AF_7VirfR-1wHxac10McvNirwpIB7L0vA38hDhq4FARw-3nlTjP_4XoOhkg4e9-Q0wpUs-VbqSHl9VuP-90JWsrO52p_BvmpOpwkTwHHJhqZAyI1OyzpwtaPjKvzEkKh3_T2CzoQ8dSRUo9lGEM2kN6JRxFG3qhNXv85LK92JB0"/>
-<button class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[80%] bg-white/90 backdrop-blur-sm py-3 font-label-caps text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">AÑADIR AL CARRITO</button>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Aceite Facial 'Resplandor'</h3>
-<p class="font-body-md text-on-surface-variant mb-4 line-clamp-2">Concentrado de aceites botánicos prensados en frío. Nutrición profunda y brillo natural.</p>
-<span class="font-body-lg text-primary font-medium">$45.00</span>
-</div>
-</div>
-</div>
-</section>
-<!-- Our Story Section -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto scroll-reveal">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
-<div class="relative">
-<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl -z-10"></div>
-<img class="w-full aspect-[4/5] object-cover rounded-lg shadow-sm" data-alt="A warm, intimate shot of an artisan's hands working with raw clay in a sunlit studio. Dust particles dance in the light. The setting is filled with half-finished ceramic pots and bundles of dried herbs. The mood is authentic, creative, and deeply connected to traditional craftsmanship. Warm earthy tones dominate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4KN9kVEblHmbTAm4MmvkPA0aizlwBbWEWxPZytXG926tcMRAuuE1UPhsTZComScz1KhDRQvKzsMj7KWVXjNEL4qdyzbAEEGStZrkyJiQ1SHm-xqj_G915fcVJyvJ2L3N2mCir_DvB-uVMoqg8H_irtggGqloAb8-wgWQ83qHaQtjcZOF98ztVZznhW4ilNV8WRB8xBvRi5wzSJbrBHLsvAIko1lPWADhuzTD9Kwed3iBEa7Y0xSEekBHFASmnF8iXRRn_jZYvHFA"/>
-<div class="absolute -bottom-8 -right-8 bg-surface-container p-8 hidden md:block max-w-[280px]">
-<p class="font-headline-sm text-primary italic">"Creamos rituales, no solo productos."</p>
-</div>
-</div>
-<div>
-<span class="font-label-caps text-primary tracking-[0.2em] block mb-4">NUESTRA HISTORIA</span>
-<h2 class="font-headline-md text-headline-md text-on-surface mb-8">Raíces, Manos y Conciencia</h2>
-<div class="space-y-6 text-on-surface-variant font-body-md leading-relaxed">
-<p>Peace Om Love nació de la necesidad de encontrar momentos de pausa en un mundo que nunca se detiene. Lo que comenzó como un pequeño taller de velas en casa, se ha convertido en una comunidad de artesanos dedicados a la preservación de técnicas tradicionales.</p>
-<p>Creemos en la belleza de lo imperfecto y en el valor de lo que se hace despacio. Cada uno de nuestros ingredientes es seleccionado por su pureza y su bajo impacto ambiental, apoyando a pequeños productores locales siempre que es posible.</p>
-<p>Nuestra misión es simple: ayudarte a crear un refugio de calma en tu propio hogar, utilizando elementos que respetan tanto tu cuerpo como el planeta.</p>
-</div>
-<div class="mt-12 flex items-center gap-8">
-<button class="px-10 py-4 border border-on-surface text-on-surface font-label-caps hover:bg-on-surface hover:text-white transition-all">SABER MÁS</button>
-<div class="flex flex-col">
-<span class="font-label-caps text-primary">SÍGUENOS</span>
-<span class="font-body-md">@peaceomlove</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Newsletter Section -->
-<section class="bg-primary-container/10 py-24 mb-section-gap">
-<div class="px-margin-mobile md:px-margin-desktop max-w-2xl mx-auto text-center">
-<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Únete a nuestra comunidad de calma</h2>
-<p class="font-body-md text-on-surface-variant mb-8">Recibe guías de bienestar, lanzamientos exclusivos y notas sobre una vida más consciente directamente en tu correo.</p>
-<form class="flex flex-col md:flex-row gap-4">
-<input class="flex-grow bg-transparent border-b-2 border-outline-variant focus:border-primary px-4 py-3 outline-none transition-colors font-body-md" placeholder="Tu correo electrónico" type="email"/>
-<button class="bg-primary text-white px-8 py-3 font-label-caps hover:bg-primary/90 transition-colors" type="submit">SUSCRIBIRME</button>
-</form>
-</div>
-</section>
-</main>
-<!-- Footer Shell Component -->
-<footer class="w-full mt-section-gap border-t border-outline-variant bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-12">
-<div class="w-full grid grid-cols-1 md:grid-cols-4 gap-12">
-<div class="flex flex-col gap-6">
-<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary">Peace Om Love</h2>
-<p class="font-body-md text-on-surface-variant">Artesanía para el alma y bienestar para el hogar. Hecho con calma y conciencia.</p>
-<div class="flex gap-4">
-<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="share">share</span>
-</a>
-<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
-</a>
-<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="public">public</span>
-</a>
-</div>
-</div>
-<div class="flex flex-col gap-6">
-<h4 class="font-label-caps text-on-surface">COLECCIONES</h4>
-<nav class="flex flex-col gap-3">
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Velas de Soja</a>
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Rituales de Humo</a>
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Cuidado Botánico</a>
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Ediciones Limitadas</a>
-</nav>
-</div>
-<div class="flex flex-col gap-6">
-<h4 class="font-label-caps text-on-surface">AYUDA</h4>
-<nav class="flex flex-col gap-3">
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Envíos</a>
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Términos</a>
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Privacidad</a>
-<a class="font-body-md text-secondary hover:text-primary transition-colors" href="#">Contacto</a>
-</nav>
-</div>
-<div class="flex flex-col gap-6">
-<h4 class="font-label-caps text-on-surface">CONTACTO</h4>
-<div class="flex flex-col gap-3 font-body-md text-on-surface-variant">
-<p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span> Barcelona, España</p>
-<p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary" data-icon="mail">mail</span> hola@peaceomlove.com</p>
-<p class="flex items-center gap-2"><span class="material-symbols-outlined text-primary" data-icon="call">call</span> +34 900 000 000</p>
-</div>
-</div>
-</div>
-<div class="w-full pt-12 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-6">
-<p class="font-body-md text-on-surface-variant text-center md:text-left">© 2024 Peace Om Love. Hecho con calma y conciencia.</p>
-<div class="flex gap-8">
-<img alt="Visa" class="h-6 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZBLbIHmNHZGI-6jtAMKTI8UU0-3lxLH2wqITveICDVESx64HvetpRmVxd9jrVT62f6QMrdnu9ItPqWbFKXpBXNsS8BLZduiJe8XhVq-0WWNbdnF311zpdcTkA8J9rcX8iFqSG7mjYkExDvEAmIwQF1TRTXxSVdKtTpDTN0-D88pBfsaJ7dCa7ivMSBGYz_JzMy9p21BZ4XemXZ1nDX2tn-yYM_A7QLLg89Nwj6nJqy4fNN89ByNo5KBQOUd6JkCrkq1q3-AQ6qvE"/>
-<img alt="Mastercard" class="h-6 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_VWlJLla-yp8OM1kQDHr6yGYprapW9oSvUOUvtcqKOEGM3Hknx6Ceqgp7stmfiYF2f3GYkVmYZH_PORsyJHLXsoiXMYVQxah_eS6YhfLhh1kAMGID9tYMYCKbHeDPUgwP4HELAWeKxpgChGdEnnQIhQ5GSM7xkHGV4BJ3e3yNCevSdIgP_QkbgV_7PvkC_JSF7y2Myn4V3oQs9vPizpiD70TSV3i27DBY0jGZU3QMCmHDOZcFiaTFXhjVQtCDmSPclli5fUeQRpM"/>
-<img alt="Paypal" class="h-6 grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpo6bOGZX9ruQcmHF1RkVRCzq1wMMvATTqu_7zX_vSyhIvGMeWpIAKloTGzHjAao8yh2oakMh8_7fRRiD6n9XgWjQN4mMb2zmz7Tryrl78HZrhQehs2dxuMaVMBD52nKltzo3q7s2pndHS9VDCuUOy7ch9a0XPQwaIWv9oyWDf616cHtvmGXcSDOBewy3dkAaF_68E5j1_cFalDR8gyDHX5_h5DbsRQoVj_lm5oeeLVQDD1vyZ1b-BM7NHCX4h1_OTavVF-5cNO8I"/>
-</div>
-</div>
-</footer>
-<script>
-        // Hero Carousel Logic
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.hero-slide');
-        const indicators = document.querySelectorAll('.slide-indicator');
+<div class="min-h-screen bg-background">
+  <%- include('../../partials/owner/owner-sidebar') %>
 
-        function setSlide(index) {
-            slides[currentSlide].classList.remove('active');
-            indicators[currentSlide].classList.remove('active', 'opacity-100');
-            indicators[currentSlide].classList.add('opacity-50');
-            
-            currentSlide = index;
-            
-            slides[currentSlide].classList.add('active');
-            indicators[currentSlide].classList.add('active', 'opacity-100');
-            indicators[currentSlide].classList.remove('opacity-50');
-        }
+  <main class="ml-72 min-h-screen px-10 py-8">
+    <section class="mb-10 flex items-start justify-between gap-6">
+      <div>
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-primary">
+          Vista general
+        </p>
 
-        function nextSlide() {
-            let next = (currentSlide + 1) % slides.length;
-            setSlide(next);
-        }
+        <h2 class="font-display text-4xl font-semibold text-on-surface">
+          Panel principal del negocio
+        </h2>
 
-        setInterval(nextSlide, 5000);
+        <p class="mt-3 max-w-2xl text-base leading-relaxed text-on-surface-variant">
+          Consulta el estado general de Peace Om Love: productos registrados,
+          ventas realizadas, pedidos pendientes y clientes registrados.
+        </p>
+      </div>
 
-        // Scroll Reveal Logic
-        const observerOptions = {
-            threshold: 0.1
-        };
+      <div class="rounded-full border border-outline-variant bg-surface-container-low px-5 py-3 text-sm text-on-surface-variant">
+        Dueño
+      </div>
+    </section>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
+    <section class="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm">
+        <div class="mb-6 flex items-center justify-between">
+          <span class="rounded-full bg-primary-container/30 p-3 text-primary">
+            <span class="material-symbols-outlined">inventory_2</span>
+          </span>
 
-        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+            Catálogo
+          </span>
+        </div>
 
-        // Header transparency on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.classList.add('shadow-sm', 'py-3');
-                header.classList.remove('py-4');
-            } else {
-                header.classList.remove('shadow-sm', 'py-3');
-                header.classList.add('py-4');
-            }
-        });
-    </script>
-</body></html>
+        <h3 class="font-display text-4xl font-semibold text-on-surface">
+          <%= summary.registeredProducts %>
+        </h3>
+
+        <p class="mt-2 text-sm text-on-surface-variant">
+          Productos registrados
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm">
+        <div class="mb-6 flex items-center justify-between">
+          <span class="rounded-full bg-primary-container/30 p-3 text-primary">
+            <span class="material-symbols-outlined">shopping_bag</span>
+          </span>
+
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+            Ventas
+          </span>
+        </div>
+
+        <h3 class="font-display text-4xl font-semibold text-on-surface">
+          <%= summary.completedSales %>
+        </h3>
+
+        <p class="mt-2 text-sm text-on-surface-variant">
+          Ventas realizadas
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm">
+        <div class="mb-6 flex items-center justify-between">
+          <span class="rounded-full bg-primary-container/30 p-3 text-primary">
+            <span class="material-symbols-outlined">pending_actions</span>
+          </span>
+
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+            Pedidos
+          </span>
+        </div>
+
+        <h3 class="font-display text-4xl font-semibold text-on-surface">
+          <%= summary.pendingOrders %>
+        </h3>
+
+        <p class="mt-2 text-sm text-on-surface-variant">
+          Pedidos pendientes
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm">
+        <div class="mb-6 flex items-center justify-between">
+          <span class="rounded-full bg-primary-container/30 p-3 text-primary">
+            <span class="material-symbols-outlined">groups</span>
+          </span>
+
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+            Clientes
+          </span>
+        </div>
+
+        <h3 class="font-display text-4xl font-semibold text-on-surface">
+          <%= summary.registeredClients %>
+        </h3>
+
+        <p class="mt-2 text-sm text-on-surface-variant">
+          Clientes registrados
+        </p>
+      </article>
+    </section>
+
+    <section class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm">
+        <div class="mb-6 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Operación
+            </p>
+
+            <h3 class="mt-2 font-display text-2xl font-medium text-on-surface">
+              Pedidos recientes
+            </h3>
+          </div>
+
+          <a class="text-sm font-bold text-primary hover:opacity-70" href="#">
+            Ver todo
+          </a>
+        </div>
+
+        <div class="overflow-hidden rounded-lg border border-outline-variant">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead class="bg-surface-container-low text-xs uppercase tracking-[0.15em] text-on-surface-variant">
+              <tr>
+                <th class="px-4 py-3 font-bold">Pedido</th>
+                <th class="px-4 py-3 font-bold">Cliente</th>
+                <th class="px-4 py-3 font-bold">Total</th>
+                <th class="px-4 py-3 font-bold">Estatus</th>
+              </tr>
+            </thead>
+
+            <tbody class="divide-y divide-outline-variant">
+              <% recentOrders.forEach((order) => { %>
+                <tr>
+                  <td class="px-4 py-4 font-medium text-on-surface">
+                    <%= order.id %>
+                  </td>
+
+                  <td class="px-4 py-4 text-on-surface-variant">
+                    <%= order.clientName %>
+                  </td>
+
+                  <td class="px-4 py-4 text-on-surface-variant">
+                    $<%= order.total %>
+                  </td>
+
+                  <td class="px-4 py-4">
+                    <span class="rounded-full bg-primary-container/30 px-3 py-1 text-xs font-bold text-primary">
+                      <%= order.status %>
+                    </span>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="rounded-xl border border-outline-variant bg-surface p-6 shadow-sm">
+        <div class="mb-6 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Inventario
+            </p>
+
+            <h3 class="mt-2 font-display text-2xl font-medium text-on-surface">
+              Baja existencia
+            </h3>
+          </div>
+
+          <a class="text-sm font-bold text-primary hover:opacity-70" href="/owner/inventory">
+            Ver inventario
+          </a>
+        </div>
+
+        <div class="space-y-4">
+          <% lowStockProducts.forEach((product) => { %>
+            <div class="flex items-center justify-between rounded-lg bg-surface-container-low p-4">
+              <div>
+                <h4 class="font-medium text-on-surface">
+                  <%= product.name %>
+                </h4>
+
+                <p class="text-sm text-on-surface-variant">
+                  <%= product.category %>
+                </p>
+              </div>
+
+              <span class="rounded-full bg-error/10 px-3 py-1 text-sm font-bold text-error">
+                <%= product.stock %> unidades
+              </span>
+            </div>
+          <% }) %>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<%- include('../../partials/owner/owner-footer') %>

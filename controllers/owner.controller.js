@@ -1,9 +1,25 @@
-// Owner Controller 
-// This controller handles the logic for the owner routes
+// ========================================================
+// Controlador: Dueño
+// Proyecto: Peace Om Love Store
+// Descripción: Controla las vistas principales del dueño.
+// ========================================================
 
+const Dashboard = require('../models/dashboard.model');
 
-exports.getDashboard = (req, res) => {
+const getDashboard = (req, res) => {
+  const summary = Dashboard.getDashboardSummary();
+  const recentOrders = Dashboard.getRecentOrders();
+  const lowStockProducts = Dashboard.getLowStockProducts();
+
   res.render('pages/owner/dashboard', {
-    pageTitle: 'Panel del Dueño | Peace Om Love'
+    pageTitle: 'Panel del Dueño | Peace Om Love',
+    activePage: 'dashboard',
+    summary,
+    recentOrders,
+    lowStockProducts,
   });
+};
+
+module.exports = {
+  getDashboard,
 };
