@@ -1,6 +1,7 @@
 // ========================================================
 // Modelo: Dashboard
 // Proyecto: Peace Om Love Store
+// Autores: NEVEN; María Fernanda Padmé Lakshmi Martinez Jara - Oscar Alexander Vilchis Soto (2026)
 // Descripción: Simula la información general del negocio.
 // Más adelante este archivo consultará la base de datos.
 // ========================================================

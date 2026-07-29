@@ -1,6 +1,7 @@
 // ========================================================
 // Controlador: Dueño
 // Proyecto: Peace Om Love Store
+// Autores: NEVEN; María Fernanda Padmé Lakshmi Martinez Jara - Oscar Alexander Vilchis Soto (2026)
 // Descripción: Controla las vistas principales del dueño.
 // ========================================================
 

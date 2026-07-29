@@ -1,6 +1,7 @@
 // ================== APP PRINCIPAL ==================
 // Proyecto: Peace Om Love Store
 // Objetivo: Configurar servidor con Express y MVC
+// Autores: NEVEN; María Fernanda Padmé Lakshmi Martinez Jara - Oscar Alexander Vilchis Soto (2026)
 // ===================================================
 
 const express = require('express');
